@@ -1,0 +1,53 @@
+---
+- name: Ensure application directory exists
+  ansible.builtin.file:
+    path: "{{ app_deploy_directory }}"
+    state: directory
+    owner: "{{ app_deploy_user }}"
+    group: "{{ app_deploy_group }}"
+    mode: "0755"
+
+- name: Install Python venv package
+  ansible.builtin.apt:
+    name: python3-venv
+    state: present
+    update_cache: true
+
+- name: Deploy application requirements
+  ansible.builtin.copy:
+    content: "flask==3.0.0\n"
+    dest: "{{ app_deploy_directory }}/requirements.txt"
+    owner: "{{ app_deploy_user }}"
+    group: "{{ app_deploy_group }}"
+    mode: "0644"
+
+- name: Deploy application code
+  ansible.builtin.template:
+    src: app.py.j2
+    dest: "{{ app_deploy_directory }}/app.py"
+    owner: "{{ app_deploy_user }}"
+    group: "{{ app_deploy_group }}"
+    mode: "0644"
+  notify: Restart app
+
+- name: Create Python virtual environment and install dependencies
+  ansible.builtin.pip:
+    virtualenv: "{{ app_deploy_virtualenv }}"
+    virtualenv_command: python3 -m venv
+    requirements: "{{ app_deploy_directory }}/requirements.txt"
+  notify: Restart app
+
+- name: Deploy systemd service
+  ansible.builtin.template:
+    src: app.service.j2
+    dest: "/etc/systemd/system/{{ app_deploy_name }}.service"
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart app
+
+- name: Ensure application service is running
+  ansible.builtin.service:
+    name: "{{ app_deploy_name }}"
+    state: started
+    enabled: true

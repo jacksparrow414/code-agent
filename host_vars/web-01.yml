@@ -1,0 +1,3 @@
+---
+nginx_server_name: web-01.ansible-lab.local
+app_port: 5001

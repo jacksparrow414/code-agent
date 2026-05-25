@@ -1,0 +1,19 @@
+---
+- name: Deploy full application stack
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Configure web servers
+  hosts: web
+  become: true
+  roles:
+    - nginx
+    - app_deploy
+
+- name: Configure database servers
+  hosts: db
+  become: true
+  roles:
+    - mysql

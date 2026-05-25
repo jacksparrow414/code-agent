@@ -1,0 +1,23 @@
+---
+dependency:
+  name: galaxy
+driver:
+  name: docker
+platforms:
+  - name: app-deploy-test
+    image: ubuntu:22.04
+    pre_build_image: true
+    privileged: true
+    command: "sleep infinity"
+    environment:
+      container: docker
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_ROLES_PATH: "../../../../roles"
+  inventory:
+    host_vars:
+      app-deploy-test:
+        ansible_user: root
+verifier:
+  name: ansible

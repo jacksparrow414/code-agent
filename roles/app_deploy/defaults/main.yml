@@ -1,0 +1,7 @@
+---
+app_deploy_name: flask-app
+app_deploy_user: www-data
+app_deploy_group: www-data
+app_deploy_port: 5000
+app_deploy_directory: "/opt/{{ app_deploy_name }}"
+app_deploy_virtualenv: "{{ app_deploy_directory }}/venv"

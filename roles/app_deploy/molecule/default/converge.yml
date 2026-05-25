@@ -1,0 +1,7 @@
+---
+- name: Converge
+  hosts: all
+  tasks:
+    - name: Include app_deploy role
+      ansible.builtin.include_role:
+        name: app_deploy

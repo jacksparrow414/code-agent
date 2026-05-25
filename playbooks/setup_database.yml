@@ -1,0 +1,7 @@
+---
+- name: Setup database tier
+  hosts: db
+  become: true
+  roles:
+    - common
+    - mysql

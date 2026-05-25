@@ -1,0 +1,16 @@
+[Unit]
+Description={{ app_deploy_name }}
+After=network.target
+
+[Service]
+Type=simple
+User={{ app_deploy_user }}
+Group={{ app_deploy_group }}
+WorkingDirectory={{ app_deploy_directory }}
+Environment="PATH={{ app_deploy_virtualenv }}/bin"
+ExecStart={{ app_deploy_virtualenv }}/bin/python {{ app_deploy_directory }}/app.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

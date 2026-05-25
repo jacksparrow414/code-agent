@@ -1,0 +1,35 @@
+---
+- name: Verify app_deploy role
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Check application service is running
+      ansible.builtin.service_facts:
+
+    - name: Assert app service is active
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['flask-app.service'].state == 'running'
+
+    - name: Check application port is listening
+      ansible.builtin.wait_for:
+        port: 5000
+        timeout: 10
+      register: port_check
+
+    - name: Assert app port is accessible
+      ansible.builtin.assert:
+        that:
+          - port_check.state is defined
+
+    - name: Test health endpoint
+      ansible.builtin.uri:
+        url: http://localhost:5000/health
+        method: GET
+      register: health_check
+
+    - name: Assert health check returns ok
+      ansible.builtin.assert:
+        that:
+          - health_check.status == 200
+          - health_check.json.status == 'ok'

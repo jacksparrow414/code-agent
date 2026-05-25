@@ -1,0 +1,8 @@
+---
+- name: Deploy web tier
+  hosts: web
+  become: true
+  roles:
+    - common
+    - nginx
+    - app_deploy
