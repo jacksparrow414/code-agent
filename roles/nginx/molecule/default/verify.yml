@@ -1,0 +1,23 @@
+---
+- name: Verify nginx role
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Check Nginx service is running
+      ansible.builtin.service_facts:
+
+    - name: Assert Nginx is active
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['nginx.service'].state == 'running'
+
+    - name: Check port 80 is listening
+      ansible.builtin.wait_for:
+        port: 80
+        timeout: 5
+      register: port_check
+
+    - name: Assert port 80 is accessible
+      ansible.builtin.assert:
+        that:
+          - port_check.state is defined

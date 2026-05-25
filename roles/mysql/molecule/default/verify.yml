@@ -1,0 +1,23 @@
+---
+- name: Verify mysql role
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Check MySQL service is running
+      ansible.builtin.service_facts:
+
+    - name: Assert MySQL is active
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['mysql.service'].state == 'running'
+
+    - name: Check MySQL port is listening
+      ansible.builtin.wait_for:
+        port: 3306
+        timeout: 5
+      register: port_check
+
+    - name: Assert MySQL port is accessible
+      ansible.builtin.assert:
+        that:
+          - port_check.state is defined
