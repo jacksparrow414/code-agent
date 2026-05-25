@@ -1,0 +1,4 @@
+---
+- name: Update timezone
+  ansible.builtin.command: dpkg-reconfigure -f noninteractive tzdata
+  changed_when: true

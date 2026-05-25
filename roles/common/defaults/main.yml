@@ -1,0 +1,12 @@
+---
+common_packages:
+  - curl
+  - vim
+  - htop
+  - python3-pip
+  - apt-transport-https
+  - ca-certificates
+  - gnupg
+  - software-properties-common
+
+common_timezone: UTC

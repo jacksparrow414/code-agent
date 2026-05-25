@@ -1,0 +1,7 @@
+---
+- name: Converge
+  hosts: all
+  tasks:
+    - name: Include common role
+      ansible.builtin.include_role:
+        name: common

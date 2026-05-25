@@ -1,0 +1,36 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_facts.os_family == "Debian"
+
+- name: Install common packages
+  ansible.builtin.apt:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ common_packages }}"
+  when: ansible_facts.os_family == "Debian"
+
+- name: Install tzdata for timezone support
+  ansible.builtin.apt:
+    name: tzdata
+    state: present
+
+- name: Check current timezone
+  ansible.builtin.stat:
+    path: /etc/localtime
+  register: common_current_timezone
+
+- name: Set timezone
+  ansible.builtin.file:
+    src: "/usr/share/zoneinfo/{{ common_timezone }}"
+    dest: /etc/localtime
+    state: link
+    force: true
+    follow: false
+  when: >
+    not common_current_timezone.stat.exists
+    or common_current_timezone.stat.lnk_target
+    != "/usr/share/zoneinfo/" ~ common_timezone
+  notify: Update timezone
