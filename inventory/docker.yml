@@ -1,0 +1,19 @@
+---
+all:
+  children:
+    web:
+      hosts:
+        web-01:
+          ansible_host: web-01
+          ansible_connection: docker
+        web-02:
+          ansible_host: web-02
+          ansible_connection: docker
+    db:
+      hosts:
+        db-01:
+          ansible_host: db-01
+          ansible_connection: docker
+  vars:
+    ansible_user: root
+    ansible_python_interpreter: /usr/bin/python3
