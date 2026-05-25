@@ -29,25 +29,22 @@ git clone <repo-url> && cd ansible-learning-lab
 # 2. Install dependencies (creates isolated virtual environment)
 poetry install
 
-# 3. Activate virtual environment
-poetry shell
+# 3. Verify tools (via Poetry virtual environment)
+poetry run ansible --version
+poetry run molecule --version
+poetry run ansible-lint --version
 
-# 4. Verify tools
-ansible --version
-molecule --version
-ansible-lint --version
-
-# 5. Start Docker test environment
+# 4. Start Docker test environment
 docker compose -f tests/docker-compose.yml up -d
 
-# 6. Test Ansible connectivity
-ansible all -i inventory/docker.yml -m ping
+# 5. Test Ansible connectivity
+poetry run ansible all -i inventory/docker.yml -m ping
 
-# 7. Run full site deployment
-ansible-playbook -i inventory/docker.yml playbooks/site.yml
+# 6. Run full site deployment
+poetry run ansible-playbook -i inventory/docker.yml playbooks/site.yml
 
-# 8. Run all Molecule tests
-./scripts/ci-local.sh
+# 7. Run all Molecule tests
+poetry run ./scripts/ci-local.sh
 ```
 
 ## Project Structure
