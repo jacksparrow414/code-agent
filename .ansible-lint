@@ -1,0 +1,10 @@
+---
+profile: production
+exclude_paths:
+  - .cache/
+  - .venv/
+  - molecule/
+parseable: true
+quiet: false
+strict: true
+use_default_rules: true

@@ -1760,4 +1760,3 @@ git commit -m "chore: finalize project with integration tests"
 - Molecule file structure identical across all roles
 - Handler names match `notify` references in tasks
 - Vault variable naming follows `vault_` prefix convention consistently
-
