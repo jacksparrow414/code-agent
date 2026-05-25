@@ -1,5 +1,7 @@
 # Ansible Learning Lab
 
+> **Developed with**: Claude Code Agent + Kimi LLM + Superpowers Skills
+
 A production-grade Ansible learning project covering roles, templates, handlers, Vault encryption, dynamic inventory, Molecule testing, and code quality tooling.
 
 ## Features
