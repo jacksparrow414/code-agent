@@ -42,16 +42,16 @@ ansible-lint --version
 # poetry run molecule --version
 # poetry run ansible-lint --version
 
-# 5. Start Docker test environment
+# 5. Start Docker test environment (run from project root)
 docker compose -f tests/docker-compose.yml up -d
 
-# 6. Test Ansible connectivity
+# 6. Test Ansible connectivity (run from project root)
 ansible all -i inventory/docker.yml -m ping
 
-# 7. Run full site deployment
+# 7. Run full site deployment (run from project root)
 ansible-playbook -i inventory/docker.yml playbooks/site.yml
 
-# 8. Run all Molecule tests
+# 8. Run all Molecule tests (run from project root)
 ./scripts/ci-local.sh
 ```
 
