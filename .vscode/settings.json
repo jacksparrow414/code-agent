@@ -1,0 +1,25 @@
+{
+  "ansible.python.interpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "ansible.validation.enabled": true,
+  "ansible.validation.lint.enabled": true,
+  "ansible.validation.lint.path": "${workspaceFolder}/.venv/bin/ansible-lint",
+  "yaml.validate": true,
+  "yaml.format.enable": true,
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
+  },
+  "[ansible]": {
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
+  },
+  "files.associations": {
+    "*.yml": "ansible",
+    "group_vars/**/*.yml": "ansible",
+    "host_vars/**/*.yml": "ansible",
+    "inventory/**/*.yml": "ansible"
+  }
+}
