@@ -5,15 +5,15 @@ echo "=== Running Local CI ==="
 echo ""
 
 echo "[1/4] Running ansible-lint..."
-poetry run ansible-lint
+uv run ansible-lint
 
 echo ""
 echo "[2/4] Running yamllint..."
-poetry run yamllint .
+uv run yamllint .
 
 echo ""
 echo "[3/4] Running pre-commit hooks..."
-poetry run pre-commit run --all-files
+uv run pre-commit run --all-files
 
 echo ""
 echo "[4/4] Running Molecule tests for all roles..."
@@ -25,7 +25,7 @@ else
         echo ""
         echo "--- Testing role: $role ---"
         cd "$role_dir"
-        poetry run molecule test
+        uv run molecule test
         cd - > /dev/null
     done
 fi

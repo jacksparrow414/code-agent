@@ -1,24 +1,26 @@
-[tool.poetry]
+[project]
 name = "ansible-learning-lab"
 version = "0.1.0"
 description = "A production-grade Ansible learning project"
 authors = ["Your Name <your.email@example.com>"]
 readme = "README.md"
-package-mode = false
+requires-python = ">=3.14"
+dependencies = [
+    "ansible-core>=2.18,<3",
+    "ansible-dev-tools>=25,<26",
+    "molecule>=25,<26",
+    "molecule-plugins[docker]>=25.0",
+    "ansible-lint>=25,<26",
+    "yamllint>=1.35,<2",
+    "pre-commit>=3.7,<4",
+    # cryptography 49+ publishes no macOS x86_64 wheel; keep Intel Macs on 48.x
+    "cryptography>=48,<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
 
-[tool.poetry.dependencies]
-python = "^3.14"
-ansible-core = "^2.18"
-ansible-dev-tools = "^25"
-molecule = "^25"
-molecule-plugins = {extras = ["docker"], version = ">=25.0"}
-ansible-lint = "^25"
-yamllint = "^1.35"
-pre-commit = "^3.7"
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+]
 
-[tool.poetry.group.dev.dependencies]
-pytest = "^8.0"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[tool.uv]
+package = false

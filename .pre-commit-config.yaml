@@ -12,14 +12,14 @@ repos:
     hooks:
       - id: ansible-lint
         name: Ansible Lint
-        entry: poetry run ansible-lint
+        entry: uv run ansible-lint
         language: system
         pass_filenames: false
         always_run: true
 
       - id: yamllint
         name: YAML Lint
-        entry: poetry run yamllint .
+        entry: uv run yamllint .
         language: system
         pass_filenames: false
         always_run: true

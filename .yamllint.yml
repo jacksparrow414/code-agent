@@ -1,5 +1,9 @@
 ---
 extends: default
+ignore: |
+  .venv/
+  .molecule/
+  .cache/
 rules:
   braces:
     max-spaces-inside: 1

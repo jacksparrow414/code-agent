@@ -4,19 +4,19 @@
     {
       "label": "Ansible: Run site playbook",
       "type": "shell",
-      "command": "poetry run ansible-playbook -i inventory/docker.yml playbooks/site.yml",
+      "command": "uv run ansible-playbook -i inventory/docker.yml playbooks/site.yml",
       "group": "build"
     },
     {
       "label": "Ansible: Lint all",
       "type": "shell",
-      "command": "poetry run ansible-lint && poetry run yamllint .",
+      "command": "uv run ansible-lint && uv run yamllint .",
       "group": "test"
     },
     {
       "label": "Molecule: Test current role",
       "type": "shell",
-      "command": "poetry run molecule test",
+      "command": "uv run molecule test",
       "group": "test",
       "options": {
         "cwd": "${relativeFileDirname}"
@@ -25,7 +25,7 @@
     {
       "label": "CI: Run local checks",
       "type": "shell",
-      "command": "poetry run ./scripts/ci-local.sh",
+      "command": "uv run ./scripts/ci-local.sh",
       "group": "test"
     }
   ]

@@ -17,8 +17,8 @@ A production-grade Ansible learning project covering roles, templates, handlers,
 
 ## Prerequisites
 
-- Python 3.11+
-- [Poetry](https://python-poetry.org/docs/#installation) (`pipx install poetry` or `brew install poetry`)
+- Python 3.14+
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) (`brew install uv` or `curl -LsSf https://astral.sh/uv/install.sh | sh`)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - [VS Code](https://code.visualstudio.com/) (recommended)
 
@@ -28,21 +28,21 @@ A production-grade Ansible learning project covering roles, templates, handlers,
 # 1. Clone and enter project
 git clone <repo-url> && cd ansible-learning-lab
 
-# 2. Install dependencies (creates isolated virtual environment)
-poetry install
+# 2. Install dependencies (creates isolated .venv)
+uv sync
 
-# 3. Activate virtual environment (Poetry 2.0+)
-eval $(poetry env activate)
+# 3. Activate virtual environment
+source .venv/bin/activate
 
 # 4. Verify tools
 ansible --version
 molecule --version
 ansible-lint --version
 
-# --- Alternative: without activating, prefix every command with `poetry run` ---
-# poetry run ansible --version
-# poetry run molecule --version
-# poetry run ansible-lint --version
+# --- Alternative: without activating, prefix every command with `uv run` ---
+# uv run ansible --version
+# uv run molecule --version
+# uv run ansible-lint --version
 
 # 5. Start Docker test environment (run from project root)
 docker compose -f tests/docker-compose.yml up -d
@@ -62,7 +62,7 @@ ansible-playbook -i inventory/docker.yml playbooks/site.yml
 ```
 .
 ├── ansible.cfg              # Ansible configuration
-├── pyproject.toml           # Poetry dependencies
+├── pyproject.toml           # Project dependencies (uv)
 ├── tests/
 │   └── docker-compose.yml   # Local test nodes
 ├── inventory/
@@ -84,27 +84,27 @@ ansible-playbook -i inventory/docker.yml playbooks/site.yml
 ## VS Code Setup
 
 Install the recommended extensions when prompted. VS Code is pre-configured to:
-- Use the Poetry virtual environment Python interpreter
+- Use the uv-managed `.venv` Python interpreter
 - Run ansible-lint on save
 - Format YAML files automatically
 - Provide task shortcuts (Ctrl+Shift+P > "Tasks: Run Task")
 
 ## Code Quality
 
-All quality checks run locally via Poetry:
+All quality checks run locally via uv:
 
 ```bash
 # Run Ansible linter
-poetry run ansible-lint
+uv run ansible-lint
 
 # Run YAML linter
-poetry run yamllint .
+uv run yamllint .
 
 # Run pre-commit hooks manually
-poetry run pre-commit run --all-files
+uv run pre-commit run --all-files
 
 # Run full CI suite (lint + all Molecule tests)
-poetry run ./scripts/ci-local.sh
+uv run ./scripts/ci-local.sh
 ```
 
 Pre-commit hooks are installed automatically. They run on every `git commit`.
@@ -115,11 +115,11 @@ Each role has Molecule tests:
 
 ```bash
 # Test a specific role
-cd roles/nginx && poetry run molecule test
+cd roles/nginx && uv run molecule test
 
 # Test all roles
 for role in roles/*/; do
-    cd "$role" && poetry run molecule test && cd - > /dev/null
+    cd "$role" && uv run molecule test && cd - > /dev/null
 done
 ```
 
